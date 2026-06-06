@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DinafSites — UI/UX & Web Design</title>
+  <meta name="description" content="DinafSites üçün motion dizaynlı, videolu landing page. UI/UX, Web Design, Build & Ship təqdimat səhifəsi." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#050505;
+      --card:rgba(255,255,255,.08);
+      --card2:rgba(255,255,255,.12);
+      --text:#f7f7f2;
+      --muted:rgba(247,247,242,.68);
+      --soft:rgba(247,247,242,.12);
+      --line:rgba(255,255,255,.16);
+      --accent:#e9ff5f;
+      --accent2:#9bf7ff;
+      --dark:#0b0b0b;
+      --radius:26px;
+      --shadow:0 30px 90px rgba(0,0,0,.42);
+    }
+
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{
+      font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+      background:var(--bg);
+      color:var(--text);
+      overflow-x:hidden;
+    }
+
+    .video-bg{
+      position:fixed;
+      inset:0;
+      width:100%;
+      height:100vh;
+      object-fit:cover;
+      z-index:-3;
+      opacity:.72;
+      filter:saturate(1.05) contrast(1.08) brightness(.72);
+    }
+    .video-overlay{
+      position:fixed;
+      inset:0;
+      z-index:-2;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(233,255,95,.24), transparent 30%),
+        radial-gradient(circle at 85% 10%, rgba(155,247,255,.2), transparent 28%),
+        linear-gradient(180deg, rgba(0,0,0,.35), #050505 88%);
+      pointer-events:none;
+    }
+    .noise{
+      position:fixed;
+      inset:0;
+      z-index:-1;
+      pointer-events:none;
+      opacity:.12;
+      background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
+    }
+
+    a{color:inherit;text-decoration:none}
+    .container{width:min(1160px, calc(100% - 36px));margin:auto}
+
+    header{
+      position:fixed;
+      top:18px;
+      left:0;
+      right:0;
+      z-index:30;
+    }
+    .nav{
+      width:min(1160px, calc(100% - 36px));
+      margin:auto;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:12px 14px;
+      border:1px solid var(--line);
+      border-radius:999px;
+      background:rgba(5,5,5,.45);
+      backdrop-filter:blur(22px);
+      box-shadow:0 12px 40px rgba(0,0,0,.18);
+    }
+    .brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:-.04em}
+    .logo{
+      width:34px;height:34px;border-radius:11px;
+      display:grid;place-items:center;
+      background:linear-gradient(135deg,var(--accent),#fff,var(--accent2));
+      color:#050505;font-weight:900;
+      box-shadow:0 0 28px rgba(233,255,95,.25);
+    }
+    .nav-links{display:flex;gap:4px;align-items:center}
+    .nav-links a{font-size:13px;color:var(--muted);padding:9px 13px;border-radius:999px;transition:.25s}
+    .nav-links a:hover{background:rgba(255,255,255,.09);color:var(--text)}
+    .nav-cta{font-size:13px;font-weight:800;background:var(--text);color:#060606;padding:10px 16px;border-radius:999px}
+
+    .hero{
+      min-height:100vh;
+      display:grid;
+      align-items:center;
+      padding:132px 0 70px;
+      position:relative;
+    }
+    .hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:46px;align-items:center}
+    .eyebrow{
+      display:inline-flex;align-items:center;gap:10px;
+      padding:8px 12px;border-radius:999px;
+      background:rgba(255,255,255,.08);
+      border:1px solid var(--line);
+      color:rgba(255,255,255,.78);
+      font-size:13px;font-weight:700;
+      margin-bottom:20px;
+      backdrop-filter:blur(16px);
+    }
+    .pulse{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 8px rgba(233,255,95,.12)}
+    h1{
+      font-size:clamp(46px, 8vw, 112px);
+      line-height:.86;
+      letter-spacing:-.09em;
+      max-width:780px;
+      text-wrap:balance;
+    }
+    .gradient-text{
+      display:inline-block;
+      background:linear-gradient(90deg,#fff,var(--accent),var(--accent2));
+      -webkit-background-clip:text;
+      background-clip:text;
+      color:transparent;
+    }
+    .hero p{
+      margin-top:24px;
+      color:var(--muted);
+      font-size:clamp(16px, 2vw, 20px);
+      line-height:1.7;
+      max-width:650px;
+    }
+    .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}
+    .btn{
+      display:inline-flex;align-items:center;gap:10px;
+      border-radius:999px;
+      padding:14px 20px;
+      font-weight:850;
+      border:1px solid var(--line);
+      transition:.28s ease;
+    }
+    .btn-primary{background:var(--text);color:#050505;border-color:transparent}
+    .btn-secondary{background:rgba(255,255,255,.07);backdrop-filter:blur(16px)}
+    .btn:hover{transform:translateY(-3px);box-shadow:0 18px 40px rgba(0,0,0,.22)}
+
+    .hero-card{
+      position:relative;
+      min-height:530px;
+      border-radius:38px;
+      padding:18px;
+      border:1px solid var(--line);
+      background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.045));
+      backdrop-filter:blur(20px);
+      box-shadow:var(--shadow);
+      overflow:hidden;
+      animation:float 6s ease-in-out infinite;
+    }
+    @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
+    .browser{
+      height:100%;min-height:494px;border-radius:28px;
+      background:rgba(6,6,6,.72);
+      border:1px solid rgba(255,255,255,.13);
+      overflow:hidden;
+      position:relative;
+    }
+    .browser-top{height:48px;display:flex;align-items:center;gap:8px;padding:0 16px;border-bottom:1px solid var(--line)}
+    .dot{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.28)}
+    .url{margin-left:8px;flex:1;border-radius:999px;background:rgba(255,255,255,.08);padding:8px 13px;font-size:12px;color:var(--muted)}
+    .mock-content{padding:24px;position:relative;z-index:2}
+    .mock-title{font-size:42px;line-height:.92;letter-spacing:-.07em;font-weight:900;margin:18px 0}
+    .mock-chip-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+    .mock-chip{padding:8px 10px;border-radius:999px;background:rgba(255,255,255,.09);font-size:12px;color:rgba(255,255,255,.72)}
+    .mock-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+    .mini-card{min-height:116px;border-radius:22px;padding:16px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12)}
+    .mini-card b{font-size:26px;letter-spacing:-.04em}.mini-card span{display:block;color:var(--muted);font-size:13px;margin-top:7px;line-height:1.45}
+    .orb{position:absolute;border-radius:50%;filter:blur(2px);opacity:.8}
+    .orb.one{width:170px;height:170px;background:rgba(233,255,95,.2);right:-40px;bottom:70px}
+    .orb.two{width:120px;height:120px;background:rgba(155,247,255,.16);left:-30px;top:100px}
+
+    .marquee{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:rgba(0,0,0,.22);backdrop-filter:blur(14px)}
+    .marquee-track{display:flex;width:max-content;animation:scroll 24s linear infinite}
+    .marquee span{display:inline-flex;gap:18px;align-items:center;padding:18px 26px;color:rgba(255,255,255,.78);font-weight:850;letter-spacing:-.03em;white-space:nowrap}
+    .marquee i{width:7px;height:7px;border-radius:50%;background:var(--accent);display:inline-block}
+    @keyframes scroll{to{transform:translateX(-50%)}}
+
+    section{padding:100px 0}
+    .section-head{display:flex;justify-content:space-between;gap:28px;align-items:flex-end;margin-bottom:32px}
+    .kicker{color:var(--accent);font-size:13px;font-weight:900;text-transform:uppercase;letter-spacing:.16em;margin-bottom:12px}
+    h2{font-size:clamp(34px,5vw,68px);line-height:.95;letter-spacing:-.07em;max-width:740px}
+    .section-head p{max-width:380px;color:var(--muted);line-height:1.7}
+
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .card{
+      padding:24px;border-radius:var(--radius);
+      background:var(--card);
+      border:1px solid var(--line);
+      backdrop-filter:blur(20px);
+      min-height:265px;
+      position:relative;
+      overflow:hidden;
+      transition:.3s ease;
+    }
+    .card:hover{transform:translateY(-8px);background:var(--card2)}
+    .card .num{font-size:13px;color:var(--muted);font-weight:800}
+    .card h3{font-size:25px;letter-spacing:-.05em;margin:52px 0 14px}
+    .card p{color:var(--muted);line-height:1.65}
+    .card:after{content:"";position:absolute;width:90px;height:90px;border-radius:50%;background:rgba(233,255,95,.13);right:-20px;top:-20px}
+
+    .showcase{display:grid;grid-template-columns:1.1fr .9fr;gap:18px;align-items:stretch}
+    .big-show{
+      min-height:510px;border-radius:34px;padding:30px;
+      background:linear-gradient(135deg,rgba(255,255,255,.13),rgba(255,255,255,.04));
+      border:1px solid var(--line);backdrop-filter:blur(18px);overflow:hidden;position:relative;
+    }
+    .phone{
+      position:absolute;right:42px;bottom:-46px;width:255px;height:520px;border-radius:46px;
+      background:#080808;border:1px solid rgba(255,255,255,.25);box-shadow:0 30px 80px rgba(0,0,0,.5);padding:16px;
+      transform:rotate(8deg);
+    }
+    .screen{height:100%;border-radius:34px;background:linear-gradient(180deg,#151515,#060606);overflow:hidden;padding:16px;border:1px solid rgba(255,255,255,.12)}
+    .post{height:92px;border-radius:22px;background:rgba(255,255,255,.08);margin-bottom:10px;padding:12px}.post:nth-child(2){background:rgba(233,255,95,.13)}.post:nth-child(4){background:rgba(155,247,255,.12)}
+    .line{height:8px;background:rgba(255,255,255,.32);border-radius:999px;margin-bottom:8px}.line.small{width:62%}
+    .big-show h3{font-size:52px;line-height:.92;letter-spacing:-.07em;max-width:470px;margin-top:18px}.big-show p{color:var(--muted);line-height:1.7;max-width:420px;margin-top:18px}
+    .side-stack{display:grid;gap:18px}.stat{border-radius:34px;background:rgba(255,255,255,.08);border:1px solid var(--line);padding:26px;backdrop-filter:blur(18px)}
+    .stat b{font-size:52px;letter-spacing:-.07em}.stat span{display:block;color:var(--muted);line-height:1.6;margin-top:8px}
+
+    .process{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;counter-reset:item}
+    .step{counter-increment:item;padding:22px;border-radius:26px;background:rgba(255,255,255,.075);border:1px solid var(--line);min-height:210px}
+    .step:before{content:"0" counter(item);display:inline-grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--text);color:#070707;font-weight:900;margin-bottom:36px}.step h3{font-size:21px;letter-spacing:-.04em;margin-bottom:12px}.step p{color:var(--muted);line-height:1.6;font-size:14px}
+
+    .cta{
+      border-radius:42px;
+      padding:44px;
+      background:linear-gradient(135deg,rgba(233,255,95,.17),rgba(155,247,255,.12),rgba(255,255,255,.06));
+      border:1px solid var(--line);
+      backdrop-filter:blur(20px);
+      text-align:center;
+      position:relative;
+      overflow:hidden;
+    }
+    .cta h2{margin:auto}.cta p{color:var(--muted);max-width:620px;margin:20px auto 0;line-height:1.75}.cta .hero-actions{justify-content:center}
+    footer{padding:40px 0 54px;color:var(--muted);border-top:1px solid var(--line);background:rgba(0,0,0,.28)}
+    .footer-grid{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.footer-grid b{color:var(--text)}
+
+    .reveal{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s ease}.reveal.active{opacity:1;transform:translateY(0)}
+    .cursor-glow{position:fixed;width:330px;height:330px;border-radius:50%;background:radial-gradient(circle,rgba(233,255,95,.13),transparent 63%);pointer-events:none;z-index:1;transform:translate(-50%,-50%);mix-blend-mode:screen}
+
+    @media (max-width:900px){
+      .nav-links{display:none}.hero-grid,.showcase{grid-template-columns:1fr}.hero-card{min-height:460px}.cards{grid-template-columns:1fr}.process{grid-template-columns:1fr 1fr}.section-head{display:block}.section-head p{margin-top:16px}.phone{opacity:.55;right:-25px}.cursor-glow{display:none}
+    }
+    @media (max-width:560px){
+      .container{width:min(100% - 24px,1160px)}.nav{width:calc(100% - 24px)}.hero{padding-top:116px}.hero-actions .btn{width:100%;justify-content:center}.hero-card{min-height:410px;border-radius:28px}.browser{min-height:374px}.mock-title{font-size:32px}.mock-grid{grid-template-columns:1fr}.cards,.process{grid-template-columns:1fr}section{padding:72px 0}.big-show{min-height:460px;padding:22px}.big-show h3{font-size:40px}.phone{width:210px;height:430px;right:-44px}.cta{padding:34px 20px;border-radius:30px}footer{font-size:14px}
+    }
+  </style>
+</head>
+<body>
+  <!-- Video fonu dəyişmək istəsən, aşağıdakı src linkini öz videonla əvəz et -->
+  <video class="video-bg" autoplay muted loop playsinline poster="">
+    <source src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260514_135830_bb6491d1-9b66-4aec-9722-13b4dfe3fb46.mp4" type="video/mp4" />
+  </video>
+  <div class="video-overlay"></div>
+  <div class="noise"></div>
+  <div class="cursor-glow" id="glow"></div>
+
+  <header>
+    <nav class="nav">
+      <a href="#top" class="brand"><span class="logo">D</span><span>DinafSites</span></a>
+      <div class="nav-links">
+        <a href="#services">Xidmətlər</a>
+        <a href="#showcase">Portfolio</a>
+        <a href="#process">Proses</a>
+      </div>
+      <a class="nav-cta" href="https://instagram.com/dinafsites" target="_blank" rel="noopener">DM at</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="reveal">
+          <div class="eyebrow"><span class="pulse"></span> UI/UX • Web Design • Build & Ship</div>
+          <h1>Sadə görünən, <span class="gradient-text">premium hiss edilən</span> saytlar.</h1>
+          <p>
+            DinafSites bizneslər üçün təmiz UI/UX dizayn, modern landing page və sürətli web həllər hazırlayır. Məqsəd təkcə gözəl görünmək deyil — ziyarətçini müştəriyə çevirməkdir.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#showcase">İşlərə bax →</a>
+            <a class="btn btn-secondary" href="#services">Nə hazırlayırıq?</a>
+          </div>
+        </div>
+
+        <div class="hero-card reveal">
+          <div class="browser">
+            <div class="browser-top">
+              <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+              <div class="url">dinafsites.design / launch</div>
+            </div>
+            <div class="orb one"></div><div class="orb two"></div>
+            <div class="mock-content">
+              <div class="mock-chip-row">
+                <span class="mock-chip">Motion UI</span>
+                <span class="mock-chip">Responsive</span>
+                <span class="mock-chip">Clean Code</span>
+              </div>
+              <div class="mock-title">Design. Build. Ship.</div>
+              <p style="color:var(--muted);line-height:1.6;max-width:360px">Bir ideyanı vizual konseptdən canlı sayta qədər aparan kreativ web studio.</p>
+              <div class="mock-grid">
+                <div class="mini-card"><b>24</b><span>Instagram postu ilə aktiv portfolio görünüşü</span></div>
+                <div class="mini-card"><b>UI</b><span>Modern interfeys və istifadəçi təcrübəsi fokuslu dizayn</span></div>
+                <div class="mini-card"><b>Web</b><span>Landing page, portfolio və biznes saytları</span></div>
+                <div class="mini-card"><b>Ship</b><span>GitHub / hosting üçün hazır fayl strukturu</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span><i></i> Landing Page</span><span><i></i> UI/UX Design</span><span><i></i> Motion Web</span><span><i></i> Portfolio</span><span><i></i> Responsive</span><span><i></i> Clean Websites</span>
+        <span><i></i> Landing Page</span><span><i></i> UI/UX Design</span><span><i></i> Motion Web</span><span><i></i> Portfolio</span><span><i></i> Responsive</span><span><i></i> Clean Websites</span>
+      </div>
+    </div>
+
+    <section id="services">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <div class="kicker">Xidmətlər</div>
+            <h2>Biznesin online görünüşünü daha ciddi göstərən həllər.</h2>
+          </div>
+          <p>Hər xidmət sadə, başa düşülən və müştərinin məqsədinə uyğun hazırlanır: daha çox güvən, daha çox klik, daha yaxşı təqdimat.</p>
+        </div>
+        <div class="cards">
+          <article class="card reveal"><span class="num">01</span><h3>Landing Page</h3><p>Məhsul, xidmət və şəxsi brend üçün tək səhifəlik, sürətli və satış yönümlü sayt.</p></article>
+          <article class="card reveal"><span class="num">02</span><h3>UI/UX Dizayn</h3><p>İstifadəçinin rahat hərəkət etdiyi, təmiz və premium görünən interfeys konseptləri.</p></article>
+          <article class="card reveal"><span class="num">03</span><h3>Motion Design</h3><p>Sayta canlılıq qatan scroll animasiyaları, hover effektləri və dinamik bloklar.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="showcase">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <div class="kicker">Portfolio yönümü</div>
+            <h2>Instagram kontenti sayta çevriləndə brend daha güclü görünür.</h2>
+          </div>
+          <p>DinafSites artıq UI/UX və web design mövzusunda kontent paylaşır. Bu landing page həmin sosial görünüşü real müştəri təqdimatına çevirir.</p>
+        </div>
+        <div class="showcase">
+          <div class="big-show reveal">
+            <div class="kicker">Case Preview</div>
+            <h3>Minimal dizayn, aydın mesaj, güclü ilk təəssürat.</h3>
+            <p>Hero hissədə video fon, böyük tipografiya və canlı mockup istifadə olunub ki, müştəri saytı açan kimi “bu komanda modern iş görür” hissini alsın.</p>
+            <div class="phone">
+              <div class="screen">
+                <div class="post"><div class="line"></div><div class="line small"></div></div>
+                <div class="post"><div class="line"></div><div class="line small"></div></div>
+                <div class="post"><div class="line"></div><div class="line small"></div></div>
+                <div class="post"><div class="line"></div><div class="line small"></div></div>
+              </div>
+            </div>
+          </div>
+          <div class="side-stack">
+            <div class="stat reveal"><b>01</b><span>Video fonlu, tam ekran hero hissə</span></div>
+            <div class="stat reveal"><b>03</b><span>Xidmət kartı: Landing, UI/UX, Motion</span></div>
+            <div class="stat reveal"><b>100%</b><span>Mobil və desktop üçün responsive quruluş</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="process">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <div class="kicker">İş prosesi</div>
+            <h2>Müştəri üçün proses sadə göstərilir.</h2>
+          </div>
+          <p>Bu blok səhifəyə güvən verir: müştəri nə baş verəcəyini əvvəlcədən anlayır.</p>
+        </div>
+        <div class="process">
+          <div class="step reveal"><h3>Brief</h3><p>Biznes, məqsəd, rəqiblər və istənilən stil qısa şəkildə öyrənilir.</p></div>
+          <div class="step reveal"><h3>Konsept</h3><p>Rəng, struktur və ilk ekran ideyası hazırlanır.</p></div>
+          <div class="step reveal"><h3>Dizayn + Kod</h3><p>UI dizayn canlı, responsive web səhifəyə çevrilir.</p></div>
+          <div class="step reveal"><h3>Launch</h3><p>Fayllar GitHub/hosting üçün hazır formada təqdim olunur.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="cta reveal">
+          <div class="kicker">Yeni layihə?</div>
+          <h2>DinafSites ilə saytını daha premium göstər.</h2>
+          <p>Landing page, portfolio və ya biznes saytı üçün qısa brief göndər. Sən ideyanı de, biz onu dizayn və kodla təqdimata çevirək.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://instagram.com/dinafsites" target="_blank" rel="noopener">Instagramda yaz →</a>
+            <a class="btn btn-secondary" href="mailto:hello@dinafsites.com">Email göndər</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-grid">
+      <div><b>DinafSites</b> — UI/UX • Web Design • Build & Ship</div>
+      <div>© 2026. Designed for modern digital experiences.</div>
+    </div>
+  </footer>
+
+  <script>
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries)=>{
+      entries.forEach((entry)=>{
+        if(entry.isIntersecting){
+          entry.target.classList.add('active');
+          observer.unobserve(entry.target);
+        }
+      })
+    },{threshold:.15});
+    reveals.forEach((el)=>observer.observe(el));
+
+    const glow = document.getElementById('glow');
+    window.addEventListener('mousemove',(e)=>{
+      glow.style.left = e.clientX + 'px';
+      glow.style.top = e.clientY + 'px';
+    });
+  </script>
+</body>
+</html>
